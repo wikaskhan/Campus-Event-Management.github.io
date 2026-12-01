@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LPU CampusX | Campus Event Management</title>
+
+    <meta name="description" content="Discover, explore and register for exciting campus events at Lovely Professional University.">
+
+    <meta name="theme-color" content="#080914">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            Campus<span>X</span><small> LPU</small>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#myRegistrations">My Registrations</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="btn btn-primary" id="openAuthBtn">
+                Login / Sign Up
+            </button>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                ☰
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    ✦ LOVELY PROFESSIONAL UNIVERSITY
+                </div>
+
+                <h1>
+                    Make Every Event.<br>
+                    Make Campus Memories<br>
+                    <span>Count.</span>
+                </h1>
+
+                <p>
+                    Discover exciting campus events, connect with talented
+                    students, explore your interests and create memories
+                    that last forever.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#events" class="btn btn-primary">
+                        Explore Events ↗️
+                    </a>
+
+                    <a href="#about" class="btn btn-outline">
+                        Discover More
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h2 id="eventCount">15+</h2>
+                        <p>Events</p>
+                    </div>
+
+                    <div>
+                        <h2 id="registrationCount">0</h2>
+                        <p>Registrations</p>
+                    </div>
+
+                    <div>
+                        <h2>10+</h2>
+                        <p>Categories</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-image-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1000"
+                        alt="College music festival"
+                    >
+
+                    <div class="image-overlay">
+
+                        <span>WELCOME TO CAMPUSX</span>
+
+                        <h2>
+                            More Ideas.<br>
+                            More Experiences.
+                        </h2>
+
+                        <p>
+                            Make your campus life unforgettable.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVENTS SECTION -->
+        <section class="section events-section" id="events">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">WHAT'S HAPPENING?</span>
+
+                    <h2>
+                        Explore Campus <span>Events</span>
+                    </h2>
+
+                    <p>
+                        Find something exciting happening around your campus.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="event-controls">
+
+                <input
+                    type="search"
+                    id="eventSearch"
+                    placeholder="Search events..."
+                    aria-label="Search events"
+                >
+
+                <select id="categoryFilter" aria-label="Filter by category">
+
+                    <option value="all">All Categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Music">Music</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Business">Business</option>
+                    <option value="Competition">Competition</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events generated by JavaScript -->
+            </div>
+
+            <p class="empty-message" id="noEventsMessage" hidden>
+                No events found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- STUDENT REGISTRATIONS -->
+        <section class="section dashboard-section" id="myRegistrations">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR CAMPUS ACTIVITY</span>
+
+                    <h2>
+                        My <span>Registrations</span>
+                    </h2>
+
+                    <p>
+                        View the events you have registered for.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="student-profile" id="studentProfile">
+
+                <div>
+                    <h3 id="studentWelcome">
+                        Welcome, Student!
+                    </h3>
+
+                    <p id="studentRegNumber">
+                        Registration Number: —
+                    </p>
+                </div>
+
+                <button class="btn btn-outline" id="studentLogoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+
+            <div class="registrations-list" id="studentRegistrations">
+
+                <p class="empty-message">
+                    Please log in to view your registrations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="section admin-section" id="adminDashboard" hidden>
+
+            <!-- DASHBOARD HEADER -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ADMINISTRATION PANEL</span>
+
+                    <h2>
+                        Admin <span>Dashboard</span>
+                    </h2>
+
+                    <p>
+                        Monitor your campus activities and manage everything
+                        from one place.
+                    </p>
+                </div>
+
+                <button class="btn btn-outline" id="adminLogoutBtn">
+                    Admin Logout
+                </button>
+
+            </div>
+
+
+            <!-- ADMIN WELCOME -->
+            <div class="admin-panel admin-welcome-panel">
+
+                <div>
+                    <span class="eyebrow">
+                        CAMPUSX CONTROL CENTER
+                    </span>
+
+                    <h3>
+                        Welcome back, Administrator 👋
+                    </h3>
+
+                    <p>
+                        Here's what's happening across your campus today.
+                    </p>
+                </div>
+
+                <div class="admin-live-status">
+                    <span class="live-dot"></span>
+                    Dashboard Active
+                </div>
+
+            </div>
+
+
+            <!-- MAIN STATISTICS -->
+            <div class="admin-stats">
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Events</span>
+                        <span class="admin-stat-icon">📅</span>
+                    </div>
+
+                    <h2 id="adminEventCount">0</h2>
+
+                    <p>Events available on campus</p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Students</span>
+                        <span class="admin-stat-icon">👥</span>
+                    </div>
+
+                    <h2 id="adminStudentCount">0</h2>
+
+                    <p>Registered student accounts</p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Total Registrations</span>
+                        <span class="admin-stat-icon">🎟️</span>
+                    </div>
+
+                    <h2 id="adminRegistrationCount">0</h2>
+
+                    <p>Total event registrations</p>
+
+                </div>
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-top">
+                        <span>Upcoming Events</span>
+                        <span class="admin-stat-icon">🚀</span>
+                    </div>
+
+                    <h2 id="adminUpcomingCount">0</h2>
+
+                    <p>Events scheduled ahead</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYTICS SECTION -->
+            <div class="admin-analytics-grid">
+
+
+                <!-- MONTHLY REGISTRATION CHART -->
+                <div class="admin-panel analytics-panel">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <h3>Registration Analytics</h3>
+
+                            <p>
+                                Monthly student registration overview
+                            </p>
+                        </div>
+
+                        <span class="analytics-tag">
+                            MONTHLY
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="registration-chart"
+                        id="registrationChart"
+                    >
+
+                        <div class="chart-placeholder">
+                            Analytics will appear here.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY ANALYTICS -->
+                <div class="admin-panel analytics-panel">
+
+                    <div class="admin-panel-heading">
+
+                        <div>
+                            <h3>Event Categories</h3>
+
+                            <p>
+                                Registration distribution
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="category-analytics"
+                        id="categoryAnalytics"
+                    >
+
+                        <div class="chart-placeholder">
+                            Category statistics will appear here.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT PERFORMANCE -->
+            <div class="admin-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <h3>Event Performance</h3>
+
+                        <p>
+                            See which events are receiving the most registrations.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    class="event-performance-list"
+                    id="eventPerformanceList"
+                >
+
+                    <p class="empty-message">
+                        Event performance will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- UPCOMING EVENTS -->
+            <div class="admin-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <h3>Upcoming Events</h3>
+
+                        <p>
+                            Keep track of your next campus activities.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    class="upcoming-events-list"
+                    id="adminUpcomingEvents"
+                >
+
+                    <p class="empty-message">
+                        Upcoming events will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="admin-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <h3>Recent Registrations</h3>
+
+                        <p>
+                            Latest student registration activity.
+                        </p>
+                    </div>
+
+                    <span class="analytics-tag">
+                        LIVE DATA
+                    </span>
+
+                </div>
+
+                <div
+                    class="recent-activity-list"
+                    id="recentActivityList"
+                >
+
+                    <p class="empty-message">
+                        Recent activity will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MANAGE EVENTS -->
+            <div class="admin-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <h3>Manage Events</h3>
+
+                        <p>
+                            Create, update and remove campus events.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addEventBtn">
+                        + Add New Event
+                    </button>
+
+                </div>
+
+                <div
+                    id="adminEventsList"
+                    class="admin-events-list"
+                >
+                    <!-- Admin events generated by JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT REGISTRATION RECORDS -->
+            <div class="admin-panel">
+
+                <div class="admin-panel-heading">
+
+                    <div>
+                        <h3>Student Registration Records</h3>
+
+                        <p>
+                            View and search all registered students.
+                        </p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="adminSearch"
+                        placeholder="Search student..."
+                        aria-label="Search student records"
+                    >
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Registration No.</th>
+                                <th>Email</th>
+                                <th>Event</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminRegistrationsTable">
+
+                            <tr>
+                                <td colspan="5">
+                                    No records available.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="eyebrow">
+                    ABOUT CAMPUSX
+                </span>
+
+                <h2>
+                    Experience More Than Just <span>College Life.</span>
+                </h2>
+
+                <p>
+                    CampusX is a campus event management platform designed
+                    for students of Lovely Professional University.
+                    It brings campus activities, competitions, workshops
+                    and celebrations together in one place.
+                </p>
+
+                <p>
+                    Explore opportunities, register for events and stay
+                    connected with your campus community.
+                </p>
+
+            </div>
+
+
+            <div class="about-highlight">
+
+                <div class="highlight-icon">✦</div>
+
+                <h3>
+                    Your Campus. Your Experience.
+                </h3>
+
+                <p>
+                    Discover, participate and make every moment count.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">GET IN TOUCH</span>
+
+                    <h2>
+                        Contact <span>Us</span>
+                    </h2>
+
+                    <p>
+                        Have a question or suggestion? Send us a message.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="contactForm" class="contact-form">
+
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    id="contactMessage"
+                    placeholder="Write your message..."
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="logo">
+            Campus<span>X</span><small> LPU</small>
+        </a>
+
+        <p>
+            A student project for campus event management.
+            <br>
+            Lovely Professional University
+        </p>
+
+        <p class="copyright">
+            ©️ 2026 CampusX. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- LOGIN / SIGNUP MODAL -->
+    <div class="modal" id="authModal">
+
+        <div class="modal-content auth-modal-content">
+
+            <button
+                class="modal-close"
+                id="closeAuthBtn"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <span class="eyebrow">
+                WELCOME TO CAMPUSX
+            </span>
+
+            <h2 id="authTitle">
+                Student Login
+            </h2>
+
+
+            <form id="authForm">
+
+                <div id="signupFields" hidden>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Full Name"
+                        autocomplete="name"
+                    >
+
+                    <input
+                        type="text"
+                        id="registrationNumber"
+                        placeholder="University Registration Number"
+                    >
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="College Email Address"
+                        autocomplete="email"
+                    >
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                        autocomplete="new-password"
+                    >
+
+                </div>
+
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                >
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary auth-submit"
+                    id="authSubmitBtn"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <button class="switch-auth" id="switchAuthBtn">
+                New student? Create an account
+            </button>
+
+
+            <div class="admin-demo-info">
+
+                <strong>Admin demo access</strong>
+
+                <p>Email: admin@campusx.com</p>
+                <p>Password: admin123</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EVENT DETAILS MODAL -->
+    <div class="modal" id="eventModal">
+
+        <div class="modal-content event-modal-content">
+
+            <button
+                class="modal-close"
+                id="closeEventBtn"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <div id="eventDetails">
+                <!-- Event details generated by JavaScript -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD / EDIT EVENT MODAL -->
+    <div class="modal" id="manageEventModal">
+
+        <div class="modal-content manage-event-content">
+
+            <button
+                class="modal-close"
+                id="closeManageEventBtn"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <span class="eyebrow">
+                ADMIN EVENT MANAGEMENT
+            </span>
+
+            <h2 id="manageEventTitle">
+                Add New Event
+            </h2>
+
+
+            <form id="manageEventForm">
+
+                <input
+                    type="hidden"
+                    id="editEventId"
+                >
+
+                <input
+                    type="text"
+                    id="newEventName"
+                    placeholder="Event Name"
+                    required
+                >
+
+                <select id="newEventCategory" required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Technology">Technology</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Music">Music</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Business">Business</option>
+                    <option value="Competition">Competition</option>
+
+                </select>
+
+
+                <input
+                    type="date"
+                    id="newEventDate"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="newEventVenue"
+                    placeholder="Event Venue"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="newEventImage"
+                    placeholder="Image URL (optional)"
+                >
+
+                <textarea
+                    id="newEventDescription"
+                    placeholder="Event Description"
+                    rows="4"
+                    required
+                ></textarea>
+
+
+                <button type="submit" class="btn btn-primary">
+                    Save Event
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST MESSAGE -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
